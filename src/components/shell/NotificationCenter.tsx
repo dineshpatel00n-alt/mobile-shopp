@@ -75,17 +75,18 @@ export function NotificationCenter() {
         )}
       </button>
 
-      <AnimatePresence>
-        {open && createPortal(
-          <motion.div className="fixed inset-0 z-[150]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setOpen(false)} role="presentation" />
-            <motion.div
-              className="glass-strong absolute right-0 top-0 bottom-0 w-full sm:max-w-sm shadow-glass-dark flex flex-col"
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-            >
+      {createPortal(
+        <AnimatePresence>
+          {open && (
+            <motion.div className="fixed inset-0 z-[150]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setOpen(false)} role="presentation" />
+              <motion.div
+                className="glass-strong absolute right-0 top-0 bottom-0 w-full sm:max-w-sm shadow-glass-dark flex flex-col"
+                initial={{ x: '100%' }}
+                animate={{ x: 0 }}
+                exit={{ x: '100%' }}
+                transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+              >
               <div className="flex items-center justify-between px-5 py-4 border-b" style={{ borderColor: 'var(--border)' }}>
                 <h3 className="font-display font-bold">{t('notifications_title')}</h3>
                 <div className="flex gap-1">
@@ -162,11 +163,12 @@ export function NotificationCenter() {
                   );
                 })}
               </div>
+              </motion.div>
             </motion.div>
-          </motion.div>,
-          document.body
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </>
   );
 }
